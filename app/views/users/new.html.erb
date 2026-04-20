@@ -1,0 +1,33 @@
+<%= form_with model: @user do |f| %>
+
+  
+  <div class="space-y-4">
+
+<%= f.label :username %>
+  <%= f.text_field :username %>
+
+<%= f.label :email %>
+  <%= f.email_field :email %>
+
+
+<%= f.label :password %>
+  <%= f.password_field :password, placeholder: "*********" %>
+
+  <%= f.label :password_confirmation  %>
+  <%= f.password_field :password, placeholder: "*********" %>
+   
+
+  <%= f.submit "Sign Up" %>
+ 
+  </div>
+  
+
+  
+
+
+ <div class=" start flex flex-col ">
+      <p>Already have an account </p>
+     <%= link_to 'Sign In', new_session_path %>
+   </div>
+  
+<% end %>

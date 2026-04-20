@@ -1,0 +1,92 @@
+<div class="max-w-6xl mx-auto px-4 py-10">
+  <nav class="text-sm text-gray-500 mb-6">
+    <%= link_to "Home", products_path, class: "hover:text-blue-600" %> / 
+    <span class="text-gray-900"><%= @product.category %></span>
+  </nav>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <div class="lg:col-span-2 space-y-6">
+      
+      <div class="bg-gray-100 rounded-2xl overflow-hidden border border-gray-200">
+        <% if @product.images.attached? %>
+          <div class="flex flex-col">
+            <%= image_tag @product.images.first, class: "w-full h-auto max-h-[500px] object-contain mx-auto" %>
+            
+            <% if @product.images.count > 1 %>
+              <div class="flex gap-2 p-4 bg-white border-t border-gray-200 overflow-x-auto">
+                <% @product.images.each do |image| %>
+                  <%= image_tag image.variant(resize_to_limit: [100, 100]), class: "w-20 h-20 object-cover rounded-lg border border-gray-300" %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="h-96 flex items-center justify-center text-gray-400 bg-gray-50">
+            <span class="text-lg">No photos available</span>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+        <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Description</h3>
+        <div class="text-gray-700 leading-relaxed">
+          <%= simple_format(@product.description) %>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      
+      <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
+        <h1 class="text-2xl font-bold text-gray-900 mb-2"><%= @product.title %></h1>
+        <div class="text-3xl font-black text-blue-600 mb-4">
+          GH₵ <%= number_with_delimiter(@product.price) %>
+        </div>
+        
+        <div class="space-y-3 mb-6 text-sm">
+          <div class="flex justify-between py-2 border-b border-gray-50">
+            <span class="text-gray-500">Condition</span>
+            <span class="font-semibold text-gray-900"><%= @product.condition %></span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-50">
+            <span class="text-gray-500">Location</span>
+            <span class="font-semibold text-gray-900"><%= @product.location %></span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-50">
+            <span class="text-gray-500">Availability</span>
+            <span class="font-semibold text-green-600"><%= @product.stock %> in stock</span>
+          </div>
+        </div>
+
+        <button class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-lg mb-3">
+          Show Contact
+        </button>
+        <button class="w-full border-2 border-blue-600 text-blue-600 font-bold py-4 rounded-xl hover:bg-blue-50 transition">
+          Start Chat
+        </button>
+      </div>
+
+      <div class="bg-gray-50 p-6 rounded-2xl border border-gray-200">
+        <h4 class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-4">Seller Info</h4>
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">
+            <%= @product.user.username[0].upcase %>
+          </div>
+          <div>
+            <div class="font-bold text-gray-900"><%= @product.user.username %></div>
+            <div class="text-xs text-gray-500">Member since <%= @product.user.created_at.strftime("%Y") %></div>
+          </div>
+        </div>
+        
+        <% if @current_user && @product.user_id == @current_user.id %>
+  <div class="mt-6 flex gap-4 text-sm font-semibold border-t pt-4">
+    <%= link_to "Edit Listing", edit_product_path(@product), class: "text-blue-600 hover:underline" %>
+    <%= button_to "Delete", @product, method: :delete, form: { data: { turbo_confirm: 'Are you sure?' } }, class: "text-red-600 hover:underline" %>
+  </div>
+<% end %>
+      </div>
+    </div>
+
+  </div>
+</div>

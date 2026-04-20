@@ -1,0 +1,98 @@
+<div class="max-w-5xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden border border-gray-100">
+  <div class="bg-blue-600 px-8 py-6">
+    <h2 class="text-2xl font-bold text-white">
+      <%= @product.new_record? ? "Post Your Advertisement" : "Edit Your Listing" %>
+    </h2>
+    <p class="text-blue-100 text-sm">Provide accurate details to attract more buyers in Ghana.</p>
+  </div>
+
+  <%= form_with(model: @product, class: "p-6 md:p-10 space-y-8") do |form| %>
+    <% if @product.errors.any? %>
+      <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-md mb-6">
+        <h3 class="text-sm font-bold text-red-800"><%= pluralize(@product.errors.count, "error") %> found:</h3>
+        <ul class="text-sm text-red-700 list-disc list-inside">
+          <% @product.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+      
+      <div class="space-y-6" data-controller="preview">
+        <div>
+          <label class="block text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Product Photos</label>
+          <label class="flex flex-col items-center justify-center w-full h-48 border-2 border-gray-300 border-dashed rounded-2xl cursor-pointer bg-gray-50 hover:bg-blue-50 hover:border-blue-300 transition-all group">
+            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+              <svg class="w-10 h-10 mb-3 text-gray-400 group-hover:text-blue-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+              <p class="text-sm text-gray-500 font-medium text-center px-4">
+                Click to <span class="text-blue-600 font-bold">upload images</span><br>
+                <span class="text-xs text-gray-400 font-normal">Ads with photos get 5x more clicks</span>
+              </p>
+            </div>
+            <%= form.file_field :images, multiple: true, class: "hidden", data: { preview_target: "input", action: "change->preview#show" } %>
+          </label>
+          
+          <div data-preview-target="preview" class="flex flex-wrap gap-3 mt-4">
+            <% if @product.images.attached? %>
+              <% @product.images.each do |image| %>
+                <div class="relative group">
+                  <%= image_tag image.variant(resize_to_limit: [100, 100]), class: "w-24 h-24 object-cover rounded-lg border border-gray-200 opacity-60" %>
+                  <span class="absolute top-0 right-0 bg-gray-800 text-white text-[10px] px-1 rounded">Existing</span>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+
+        <div>
+          <%= form.label :description, class: "block text-sm font-semibold text-gray-700 mb-1" %>
+          <%= form.text_area :description, rows: 8, placeholder: "Describe the item's features, flaws, and why you are selling it...", class: "w-full border-gray-300 rounded-xl shadow-sm focus:ring-blue-500 focus:border-blue-500" %>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div>
+          <%= form.label :title, class: "block text-sm font-semibold text-gray-700 mb-1" %>
+          <%= form.text_field :title, placeholder: "e.g., Unlocked iPhone 14 Pro", class: "w-full border-gray-300 rounded-xl shadow-sm focus:ring-blue-500 focus:border-blue-500 p-3" %>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <%= form.label :category, class: "block text-sm font-semibold text-gray-700 mb-1" %>
+            <%= form.select :category, ["Electronics", "Vehicles", "Property", "Fashion", "Home & Garden"], { prompt: "Category" }, class: "w-full border-gray-300 rounded-xl p-3" %>
+          </div>
+          <div>
+            <%= form.label :condition, class: "block text-sm font-semibold text-gray-700 mb-1" %>
+            <%= form.select :condition, ["New", "Used", "Refurbished"], { prompt: "Condition" }, class: "w-full border-gray-300 rounded-xl p-3" %>
+          </div>
+        </div>
+
+        <div>
+          <%= form.label :location, class: "block text-sm font-semibold text-gray-700 mb-1" %>
+          <%= form.text_field :location, placeholder: "e.g., Kumasi, Ashaiman, Osu", class: "w-full border-gray-300 rounded-xl p-3" %>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <%= form.label :price, "Price (GH₵)", class: "block text-sm font-semibold text-gray-700 mb-1" %>
+            <div class="relative">
+              <span class="absolute left-3 top-3 text-gray-400">₵</span>
+              <%= form.number_field :price, step: 0.01, class: "w-full border-gray-300 rounded-xl p-3 pl-7", placeholder: "0.00" %>
+            </div>
+          </div>
+          <div>
+            <%= form.label :stock, class: "block text-sm font-semibold text-gray-700 mb-1" %>
+            <%= form.number_field :stock, class: "w-full border-gray-300 rounded-xl p-3" %>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <%= form.submit (@product.new_record? ? "Post Ad Now" : "Update My Ad"), class: "w-full py-4 bg-blue-600 hover:bg-blue-700 text-white font-black text-lg rounded-xl transition shadow-lg cursor-pointer transform active:scale-[0.98]" %>
+          <%= link_to "Discard Changes", products_path, class: "block text-center mt-4 text-sm text-gray-400 hover:text-red-500 transition" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
